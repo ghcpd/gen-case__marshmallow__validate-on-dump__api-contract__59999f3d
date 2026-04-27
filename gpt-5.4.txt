@@ -1,0 +1,1784 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `5293929b-e80c-42ac-ac59-07b05d85c9fc`  
+> - **Started:** 4/27/2026, 11:26:57 AM  
+> - **Duration:** 2m 45s  
+> - **Exported:** 4/27/2026, 11:29:43 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_451aea14.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the external task instructions first, then I’ll inspect the relevant code and wire in the fix end to end.
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_451aea14.txt.**
+
+/tmp/prompt_451aea14.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo  (read & edit files here)
+8. - Docker container: bugbash-a6a2d982  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Validation error messages changed after upgrading to latest version
+12. 
+13. After upgrading marshmallow to the latest version, several of our integration tests started failing. It seems like the error messages returned when you pass the wrong type of data to a nested field have changed.
+14. 
+15. Previously, when we passed something like a string or a number where a list of objects was expected, we'd get back an error saying the type was invalid. Now instead, we're getting a message about it not being a valid list. This is breaking our frontend because we parse those error messages and show them to users, and our string matching is no longer working.
+16. 
+17. Additionally, we have a validation pipeline that uses the `NoneOf` validator, and it started raising unexpected validation errors when checking empty collections against an empty string iterable. This used to just pass through silently, but now it blows up with a generic "Invalid input" error. We're not sure if this is related to some change in Python's type coercion behavior or maybe a dependency update?
+18. 
+19. **Environment:**
+20. - Python 3.10.12
+21. - marshmallow latest from pip (just upgraded today)
+22. - Ubuntu 22.04
+23. - Running inside Docker with locale set to en_US.UTF-8
+24. 
+25. I thought maybe it was a locale or encoding issue at first since the error strings changed, but that doesn't really make sense. Could this be related to some upstream change in one of the dependencies? We haven't changed anything in our code.
+26. 
+27. This is blocking our CI pipeline and we had to pin back to the previous version for now. Would appreciate any guidance on whether this is intentional or a regression.
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-a6a2d982 bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-a6a2d982 bash -c "cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-a6a2d982 bash -c "cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/case_metadata.json.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/case_metadata.json
+
+```
+File too large to read at once (119.9 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue details. Next I’m tracing the nested-field type handling and `NoneOf` validator code paths in `src/` to find the shared regression point.
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `rg`
+
+**NoneOf|invalid list|valid list|Nested\(|many_in_nested|nested field|Invalid input|invalid input**
+
+"NoneOf|invalid list|valid list|Nested\(|many_in_nested|nested field|Invalid input|invalid input" in *.py (src)
+
+<details>
+<summary>28 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:269:        will be ignored. Use dot delimiters to specify nested fields.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:304:        "type": "Invalid input type.",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:674:            will be ignored. Use dot delimiters to specify nested fields.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:783:            will be ignored. Use dot delimiters to specify nested fields.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:817:            will be ignored. Use dot delimiters to specify nested fields.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:892:            will be ignored. Use dot delimiters to specify nested fields.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1017:            # Apply the only option to nested fields.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1022:            # Apply the exclude option to nested fields.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1030:        """Apply nested options to nested fields"""
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1031:        # Split nested field names on the first dot.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1033:        # Partition the nested field names by parent field.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1037:        # Apply the nested field options.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:153:        validation/deserialization. If set to `False` (the default), `None` is considered invalid input.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:484:class Nested(Field):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:494:            parent = fields.Nested(lambda: ParentSchema(only=("id",)), dump_only=True)
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:496:                fields.Nested(lambda: ChildSchema(only=("id", "name")))
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:503:                fields.Nested(ChildSchema(only=("id", "parent", "siblings")))
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:505:            spouse = fields.Nested(lambda: ParentSchema(only=("id",)))
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:516:        author = fields.Nested(UserSchema, only=("id", "name"))
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:519:        author = fields.Nested(UserSchema(), only=("id", "name"))
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:537:    default_error_messages = {"type": "Invalid type.", "invalid": "Not a valid list."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:752:    default_error_messages = {"invalid": "Not a valid list."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:536:    default_message = "Invalid input."
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:558:class NoneOf(Validator):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:566:    default_message = "Invalid input."
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:687:class ContainsNoneOf(NoneOf):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:692:    :param iterable: Same as :class:`NoneOf`.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:693:    :param error: Same as :class:`NoneOf`.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `rg`
+
+**class Nested|def _deserialize|default_error_messages|valid list|invalid**
+
+"class Nested|def _deserialize|default_error_messages|valid list|invalid" in *.py (src)
+
+<details>
+<summary>99 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/exceptions.py:60:    """Raised when an invalid operation is performed on the serializer
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:303:    _default_error_messages: dict[str, str] = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:393:        """If `True`, errors dictionaries will include the index of invalid items in a collection."""
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:445:        messages.update(self._default_error_messages)
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:614:            if ``obj`` is invalid.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:651:            if ``obj`` is invalid.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:656:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:792:            if invalid data are passed.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:826:            if invalid data are passed.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1057:        invalid_fields = self.set_class()
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1063:            invalid_fields |= field_names - available_field_names
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1072:            invalid_fields |= self.exclude - available_field_names
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1074:        if invalid_fields:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:1075:            message = f"Invalid fields for {self}: {invalid_fields}."
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:561:    :param iterable: A sequence of invalid values.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:138:        that are invalid variable names, unsuitable for field names. In most cases,
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:153:        validation/deserialization. If set to `False` (the default), `None` is considered invalid input.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:161:    :param error_messages: Overrides for `Field.default_error_messages`.
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:186:    default_error_messages: types.ErrorMessages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:237:            messages.update(getattr(cls, "default_error_messages", {}))
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:375:        :raise ValidationError: If an invalid value is passed or if a required value
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:442:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:484:class Nested(Field):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:537:    default_error_messages = {"type": "Invalid type.", "invalid": "Not a valid list."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:629:        # if an invalid schema name was passed
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:639:            raise self.make_error("invalid")
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:654:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:727:    def _deserialize(self, value, attr, data, partial=None, **kwargs):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:752:    default_error_messages = {"invalid": "Not a valid list."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:784:    def _deserialize(self, value, attr, data, **kwargs) -> list[_InternalT | None]:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:786:            raise self.make_error("invalid")
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:823:    default_error_messages = {"invalid": "Not a valid tuple."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:870:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:878:            raise self.make_error("invalid")
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:905:    default_error_messages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:906:        "invalid": "Not a valid string.",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:907:        "invalid_utf8": "Not a valid utf-8 string.",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:915:    def _deserialize(self, value, attr, data, **kwargs) -> str:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:917:            raise self.make_error("invalid")
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:921:            raise self.make_error("invalid_utf8") from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:928:    default_error_messages = {"invalid_uuid": "Not a valid UUID."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:939:            raise self.make_error("invalid_uuid") from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:946:    def _deserialize(self, value, attr, data, **kwargs) -> uuid.UUID:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:972:    default_error_messages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:973:        "invalid": "Not a valid number.",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:989:            raise self.make_error("invalid", input=value)
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:993:            raise self.make_error("invalid", input=value) from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1007:    def _deserialize(self, value, attr, data, **kwargs) -> _NumT:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1022:    default_error_messages = {"invalid": "Not a valid integer."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1037:            raise self.make_error("invalid", input=value)
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1053:    default_error_messages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1113:    default_error_messages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1148:            raise self.make_error("invalid") from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1212:    default_error_messages = {"invalid": "Not a valid boolean."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1228:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1243:            raise self.make_error("invalid", input=value) from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1244:        raise self.make_error("invalid", input=value)
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1260:    default_error_messages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1261:        "invalid": "Not a valid {obj_type}.",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1262:        "invalid_awareness": "Not a valid {awareness} {obj_type}.",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1294:    def _deserialize(self, value, attr, data, **kwargs) -> _D:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1306:                "invalid", input=value, obj_type=self.OBJ_TYPE
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1384:    def _deserialize(self, value, attr, data, **kwargs) -> dt.datetime:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1389:                    "invalid_awareness",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1421:    def _deserialize(self, value, attr, data, **kwargs) -> dt.datetime:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1426:                    "invalid_awareness",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1474:    default_error_messages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1475:        "invalid": "Not a valid date.",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1547:    default_error_messages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1548:        "invalid": "Not a valid period of time.",
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1576:    def _deserialize(self, value, attr, data, **kwargs) -> dt.timedelta:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1582:            raise self.make_error("invalid") from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1589:            raise self.make_error("invalid") from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1619:    default_error_messages = {"invalid": "Not a valid mapping type."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1690:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1692:            raise self.make_error("invalid")
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1761:    default_error_messages = {"invalid": "Not a valid URL."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1778:        if not isinstance(self.error_messages["invalid"], str):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1779:            raise ValueError('"invalid" error message must be a string.')
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1785:            error=self.error_messages["invalid"],
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1798:    default_error_messages = {"invalid": "Not a valid email address."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1803:        if not isinstance(self.error_messages["invalid"], str):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1804:            raise ValueError('"invalid" error message must be a string.')
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1805:        validator = validate.Email(error=self.error_messages["invalid"])
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1818:    default_error_messages = {"invalid_ip": "Not a valid IP address."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1833:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1841:            raise self.make_error("invalid_ip") from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1850:    default_error_messages = {"invalid_ip": "Not a valid IPv4 address."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1861:    default_error_messages = {"invalid_ip": "Not a valid IPv6 address."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1880:    default_error_messages = {"invalid_ip_interface": "Not a valid IP interface."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1895:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1903:            raise self.make_error("invalid_ip_interface") from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1909:    default_error_messages = {"invalid_ip_interface": "Not a valid IPv4 interface."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1917:    default_error_messages = {"invalid_ip_interface": "Not a valid IPv6 interface."}
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1939:    default_error_messages = {
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:1987:    def _deserialize(self, value, attr, data, **kwargs) -> _EnumT:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:2052:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:2105:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:2143:    def _deserialize(self, value, *args, **kwargs) -> _ContantT:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py (lines 520-690)
+
+<details>
+<summary>171 lines</summary>
+
+```
+520. 
+521.     :param nested: `Schema <marshmallow.Schema>` instance, class, class name (string), dictionary, or callable that
+522.         returns a `Schema <marshmallow.Schema>` or dictionary.
+523.         Dictionaries are converted with `Schema.from_dict <marshmallow.Schema.from_dict>`.
+524.     :param exclude: A list or tuple of fields to exclude.
+525.     :param only: A list or tuple of fields to marshal. If `None`, all fields are marshalled.
+526.         This parameter takes precedence over ``exclude``.
+527.     :param many: Whether the field is a collection of objects.
+528.         If `None` (default), and nested `Schema` instance is provided, ``many`` is not overridden.
+529.         If `None` (default), and `Schema` subclass is provided, schema instance sets ``many`` as False.
+530.         If `True | False` nested `[nested_field].schema.many` is overridden.
+531.     :param unknown: Whether to exclude, include, or raise an error for unknown
+532.         fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+533.     :param kwargs: The same keyword arguments that :class:`Field` receives.
+534.     """
+535. 
+536.     #: Default error messages.
+537.     default_error_messages = {"type": "Invalid type.", "invalid": "Not a valid list."}
+538. 
+539.     def __init__(
+540.         self,
+541.         nested: (
+542.             Schema
+543.             | SchemaMeta
+544.             | str
+545.             | dict[str, Field]
+546.             | typing.Callable[[], Schema | SchemaMeta | str | dict[str, Field]]
+547.         ),
+548.         *,
+549.         only: types.StrSequenceOrSet | None = None,
+550.         exclude: types.StrSequenceOrSet = (),
+551.         many: bool | None = None,
+552.         unknown: types.UnknownOption | None = None,
+553.         **kwargs: Unpack[_BaseFieldKwargs],
+554.     ):
+555.         # Raise error if only or exclude is passed as string, not list of strings
+556.         if only is not None and not utils.is_sequence_but_not_string(only):
+557.             raise StringNotCollectionError('"only" should be a collection of strings.')
+558.         if not utils.is_sequence_but_not_string(exclude):
+559.             raise StringNotCollectionError(
+560.                 '"exclude" should be a collection of strings.'
+561.             )
+562.         self.nested = nested
+563.         self.only = only
+564.         self.exclude = exclude
+565.         self.many = many
+566.         self.unknown = unknown
+567.         self._schema: Schema | None = None  # Cached Schema instance
+568.         super().__init__(**kwargs)
+569. 
+570.     @property
+571.     def schema(self) -> Schema:
+572.         """The nested Schema object."""
+573.         if not self._schema:
+574.             # defer the import of `marshmallow.schema` to avoid circular imports
+575.             from marshmallow.schema import Schema, SchemaMeta  # noqa: PLC0415
+576. 
+577.             nested = self.nested
+578.             if callable(nested) and not isinstance(nested, SchemaMeta):
+579.                 nested = nested()
+580. 
+581.             if isinstance(nested, dict):
+582.                 nested = Schema.from_dict(nested)
+583. 
+584.             if isinstance(nested, Schema):
+585.                 self._schema = copy.copy(nested)
+586.                 # Respect only and exclude and many passed from parent and re-initialize fields
+587.                 set_class = typing.cast("type[set]", self._schema.set_class)
+588.                 if self.only is not None:
+589.                     if self._schema.only is not None:
+590.                         original = self._schema.only
+591.                     else:  # only=None -> all fields
+592.                         original = self._schema.fields.keys()
+593.                     self._schema.only = set_class(self.only) & set_class(original)
+594.                 if self.exclude:
+595.                     original = self._schema.exclude
+596.                     self._schema.exclude = set_class(self.exclude) | set_class(original)
+597.                 if self.many is not None:
+598.                     self._schema.many = self.many
+599.                 self._schema._init_fields()
+600.             else:
+601.                 if isinstance(nested, type) and issubclass(nested, Schema):
+602.                     schema_class: type[Schema] = nested
+603.                 elif not isinstance(nested, (str, bytes)):
+604.                     raise ValueError(
+605.                         "`Nested` fields must be passed a "
+606.                         f"`Schema`, not {nested.__class__}."
+607.                     )
+608.                 else:
+609.                     schema_class = class_registry.get_class(nested, all=False)
+610.                 self._schema = schema_class(
+611.                     many=bool(self.many),
+612.                     only=self.only,
+613.                     exclude=self.exclude,
+614.                     load_only=self._nested_normalized_option("load_only"),
+615.                     dump_only=self._nested_normalized_option("dump_only"),
+616.                 )
+617.         return self._schema
+618. 
+619.     def _nested_normalized_option(self, option_name: str) -> list[str]:
+620.         nested_field = f"{self.name}."
+621.         return [
+622.             field.split(nested_field, 1)[1]
+623.             for field in getattr(self.root, option_name, set())
+624.             if field.startswith(nested_field)
+625.         ]
+626. 
+627.     def _serialize(self, nested_obj, attr, obj, **kwargs):
+628.         # Load up the schema first. This allows a RegistryError to be raised
+629.         # if an invalid schema name was passed
+630.         schema = self.schema
+631.         if nested_obj is None:
+632.             return None
+633.         many = schema.many or self.many
+634.         return schema.dump(nested_obj, many=many)
+635. 
+636.     def _test_collection(self, value: typing.Any) -> None:
+637.         many = self.schema.many or self.many
+638.         if many and not utils.is_collection(value):
+639.             raise self.make_error("invalid")
+640. 
+641.     def _load(
+642.         self,
+643.         value: typing.Any,
+644.         partial: bool | types.StrSequenceOrSet | None = None,  # noqa: FBT001
+645.     ):
+646.         try:
+647.             valid_data = self.schema.load(value, unknown=self.unknown, partial=partial)
+648.         except ValidationError as error:
+649.             raise ValidationError(
+650.                 error.messages, valid_data=error.valid_data
+651.             ) from error
+652.         return valid_data
+653. 
+654.     def _deserialize(
+655.         self,
+656.         value: typing.Any,
+657.         attr: str | None,
+658.         data: typing.Mapping[str, typing.Any] | None,
+659.         partial: bool | types.StrSequenceOrSet | None = None,  # noqa: FBT001
+660.         **kwargs,
+661.     ):
+662.         """Same as :meth:`Field._deserialize` with additional ``partial`` argument.
+663. 
+664.         :param partial: For nested schemas, the ``partial``
+665.             parameter passed to `marshmallow.Schema.load`.
+666. 
+667.         .. versionchanged:: 3.0.0
+668.             Add ``partial`` parameter.
+669.         """
+670.         self._test_collection(value)
+671.         return self._load(value, partial=partial)
+672. 
+673. 
+674. class Pluck(Nested):
+675.     """Allows you to replace nested data with one of the data's fields.
+676. 
+677.     Example: ::
+678. 
+679.         from marshmallow import Schema, fields
+680. 
+681. 
+682.         class ArtistSchema(Schema):
+683.             id = fields.Int()
+684.             name = fields.Str()
+685. 
+686. 
+687.         class AlbumSchema(Schema):
+688.             artist = fields.Pluck(ArtistSchema, "id")
+689. 
+690.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py (lines 740-810)
+
+<details>
+<summary>71 lines</summary>
+
+```
+740.     Example: ::
+741. 
+742.         numbers = fields.List(fields.Float())
+743. 
+744.     :param cls_or_instance: A field class or instance.
+745.     :param kwargs: The same keyword arguments that :class:`Field` receives.
+746. 
+747.     .. versionchanged:: 3.0.0rc9
+748.         Does not serialize scalar values to single-item lists.
+749.     """
+750. 
+751.     #: Default error messages.
+752.     default_error_messages = {"invalid": "Not a valid list."}
+753. 
+754.     def __init__(
+755.         self,
+756.         cls_or_instance: Field[_InternalT] | type[Field[_InternalT]],
+757.         **kwargs: Unpack[_BaseFieldKwargs],
+758.     ):
+759.         super().__init__(**kwargs)
+760.         try:
+761.             self.inner: Field[_InternalT] = _resolve_field_instance(cls_or_instance)
+762.         except _FieldInstanceResolutionError as error:
+763.             raise ValueError(
+764.                 "The list elements must be a subclass or instance of "
+765.                 "marshmallow.fields.Field."
+766.             ) from error
+767.         if isinstance(self.inner, Nested):
+768.             self.only = self.inner.only
+769.             self.exclude = self.inner.exclude
+770. 
+771.     def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+772.         super()._bind_to_schema(field_name, parent)
+773.         self.inner = copy.deepcopy(self.inner)
+774.         self.inner._bind_to_schema(field_name, self)
+775.         if isinstance(self.inner, Nested):
+776.             self.inner.only = self.only
+777.             self.inner.exclude = self.exclude
+778. 
+779.     def _serialize(self, value, attr, obj, **kwargs) -> list[_InternalT] | None:
+780.         if value is None:
+781.             return None
+782.         return [self.inner._serialize(each, attr, obj, **kwargs) for each in value]
+783. 
+784.     def _deserialize(self, value, attr, data, **kwargs) -> list[_InternalT | None]:
+785.         if not utils.is_collection(value):
+786.             raise self.make_error("invalid")
+787. 
+788.         result = []
+789.         errors = {}
+790.         for idx, each in enumerate(value):
+791.             try:
+792.                 result.append(self.inner.deserialize(each, **kwargs))
+793.             except ValidationError as error:
+794.                 if error.valid_data is not None:
+795.                     result.append(typing.cast("_InternalT", error.valid_data))
+796.                 errors.update({idx: error.messages})
+797.         if errors:
+798.             raise ValidationError(errors, valid_data=result)
+799.         return result
+800. 
+801. 
+802. class Tuple(Field[tuple]):
+803.     """A tuple field, composed of a fixed number of other `Field` classes or
+804.     instances
+805. 
+806.     Example: ::
+807. 
+808.         row = Tuple((fields.String(), fields.Integer(), fields.Float()))
+809. 
+810.     .. note::
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py (lines 530-620)
+
+<details>
+<summary>91 lines</summary>
+
+```
+530.     :param method: The name of the method to invoke.
+531.     :param error: Error message to raise in case of a validation error.
+532.         Can be interpolated with `{input}` and `{method}`.
+533.     :param kwargs: Additional keyword arguments to pass to the method.
+534.     """
+535. 
+536.     default_message = "Invalid input."
+537. 
+538.     def __init__(self, method: str, *, error: str | None = None, **kwargs):
+539.         self.method = method
+540.         self.error: str = error or self.default_message
+541.         self.kwargs = kwargs
+542. 
+543.     def _repr_args(self) -> str:
+544.         return f"method={self.method!r}, kwargs={self.kwargs!r}"
+545. 
+546.     def _format_error(self, value: typing.Any) -> str:
+547.         return self.error.format(input=value, method=self.method)
+548. 
+549.     def __call__(self, value: _T) -> _T:
+550.         method = getattr(value, self.method)
+551. 
+552.         if not method(**self.kwargs):
+553.             raise ValidationError(self._format_error(value))
+554. 
+555.         return value
+556. 
+557. 
+558. class NoneOf(Validator):
+559.     """Validator which fails if ``value`` is a member of ``iterable``.
+560. 
+561.     :param iterable: A sequence of invalid values.
+562.     :param error: Error message to raise in case of a validation error. Can be
+563.         interpolated using `{input}` and `{values}`.
+564.     """
+565. 
+566.     default_message = "Invalid input."
+567. 
+568.     def __init__(self, iterable: typing.Iterable, *, error: str | None = None):
+569.         self.iterable = iterable
+570.         self.values_text = ", ".join(str(each) for each in self.iterable)
+571.         self.error: str = error or self.default_message
+572. 
+573.     def _repr_args(self) -> str:
+574.         return f"iterable={self.iterable!r}"
+575. 
+576.     def _format_error(self, value: typing.Any) -> str:
+577.         return self.error.format(input=value, values=self.values_text)
+578. 
+579.     def __call__(self, value: typing.Any) -> typing.Any:
+580.         try:
+581.             if value in self.iterable:
+582.                 raise ValidationError(self._format_error(value))
+583.         except TypeError as error:
+584.             raise ValidationError(self._format_error(value)) from error
+585. 
+586.         return value
+587. 
+588. 
+589. class OneOf(Validator):
+590.     """Validator which succeeds if ``value`` is a member of ``choices``.
+591. 
+592.     :param choices: A sequence of valid values.
+593.     :param labels: Optional sequence of labels to pair with the choices.
+594.     :param error: Error message to raise in case of a validation error. Can be
+595.         interpolated with `{input}`, `{choices}` and `{labels}`.
+596.     """
+597. 
+598.     default_message = "Must be one of: {choices}."
+599. 
+600.     def __init__(
+601.         self,
+602.         choices: typing.Iterable,
+603.         labels: typing.Iterable[str] | None = None,
+604.         *,
+605.         error: str | None = None,
+606.     ):
+607.         self.choices = choices
+608.         self.choices_text = ", ".join(str(choice) for choice in self.choices)
+609.         self.labels = labels if labels is not None else []
+610.         self.labels_text = ", ".join(str(label) for label in self.labels)
+611.         self.error: str = error or self.default_message
+612. 
+613.     def _repr_args(self) -> str:
+614.         return f"choices={self.choices!r}, labels={self.labels!r}"
+615. 
+616.     def _format_error(self, value: typing.Any) -> str:
+617.         return self.error.format(
+618.             input=value, choices=self.choices_text, labels=self.labels_text
+619.         )
+620.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py (lines 650-760)
+
+<details>
+<summary>111 lines</summary>
+
+```
+650.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+651.             if ``obj`` is invalid.
+652.         """
+653.         serialized = self.dump(obj, many=many)
+654.         return self.opts.render_module.dumps(serialized, *args, **kwargs)
+655. 
+656.     def _deserialize(
+657.         self,
+658.         data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],
+659.         *,
+660.         error_store: ErrorStore,
+661.         many: bool = False,
+662.         partial=None,
+663.         unknown: types.UnknownOption = RAISE,
+664.         index=None,
+665.     ) -> typing.Any | list[typing.Any]:
+666.         """Deserialize ``data``.
+667. 
+668.         :param data: The data to deserialize.
+669.         :param error_store: Structure to store errors.
+670.         :param many: `True` if ``data`` should be deserialized as a collection.
+671.         :param partial: Whether to ignore missing fields and not require
+672.             any fields declared. Propagates down to ``Nested`` fields as well. If
+673.             its value is an iterable, only missing fields listed in that iterable
+674.             will be ignored. Use dot delimiters to specify nested fields.
+675.         :param unknown: Whether to exclude, include, or raise an error for unknown
+676.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+677.         :param index: Index of the item being serialized (for storing errors) if
+678.             serializing a collection, otherwise `None`.
+679.         :return: The deserialized data as `dict_class` instance or list of `dict_class`
+680.         instances if `many` is `True`.
+681.         """
+682.         index_errors = self.opts.index_errors
+683.         index = index if index_errors else None
+684.         if many:
+685.             if not is_sequence_but_not_string(data):
+686.                 error_store.store_error([self.error_messages["type"]], index=index)
+687.                 ret_l = []
+688.             else:
+689.                 ret_l = [
+690.                     self._deserialize(
+691.                         d,
+692.                         error_store=error_store,
+693.                         many=False,
+694.                         partial=partial,
+695.                         unknown=unknown,
+696.                         index=idx,
+697.                     )
+698.                     for idx, d in enumerate(data)
+699.                 ]
+700.             return ret_l
+701.         ret_d = self.dict_class()
+702.         # Check data is a dict
+703.         if not isinstance(data, Mapping):
+704.             error_store.store_error([self.error_messages["type"]], index=index)
+705.         else:
+706.             partial_is_collection = is_collection(partial)
+707.             for attr_name, field_obj in self.load_fields.items():
+708.                 field_name = (
+709.                     field_obj.data_key if field_obj.data_key is not None else attr_name
+710.                 )
+711.                 raw_value = data.get(field_name, missing)
+712.                 if raw_value is missing:
+713.                     # Ignore missing field if we're allowed to.
+714.                     if partial is True or (
+715.                         partial_is_collection and attr_name in partial
+716.                     ):
+717.                         continue
+718.                 d_kwargs = {}
+719.                 # Allow partial loading of nested schemas.
+720.                 if partial_is_collection:
+721.                     prefix = attr_name + "."
+722.                     len_prefix = len(prefix)
+723.                     sub_partial = [
+724.                         f[len_prefix:] for f in partial if f.startswith(prefix)
+725.                     ]
+726.                     d_kwargs["partial"] = sub_partial
+727.                 elif partial is not None:
+728.                     d_kwargs["partial"] = partial
+729. 
+730.                 def getter(
+731.                     val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs
+732.                 ):
+733.                     return field_obj.deserialize(
+734.                         val,
+735.                         field_name,
+736.                         data,
+737.                         **d_kwargs,
+738.                     )
+739. 
+740.                 value = self._call_and_store(
+741.                     getter_func=getter,
+742.                     data=raw_value,
+743.                     field_name=field_name,
+744.                     error_store=error_store,
+745.                     index=index,
+746.                 )
+747.                 if value is not missing:
+748.                     key = field_obj.attribute or attr_name
+749.                     set_value(ret_d, key, value)
+750.             if unknown != EXCLUDE:
+751.                 fields = {
+752.                     field_obj.data_key if field_obj.data_key is not None else field_name
+753.                     for field_name, field_obj in self.load_fields.items()
+754.                 }
+755.                 for key in set(data) - fields:
+756.                     value = data[key]
+757.                     if unknown == INCLUDE:
+758.                         ret_d[key] = value
+759.                     elif unknown == RAISE:
+760.                         error_store.store_error(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### 💬 Copilot
+
+I found the likely behavioral change: `Nested` now pre-validates `many=True` inputs itself and emits the list-field message before schema loading can emit the nested schema’s `"Invalid input type."` I’m checking the collection helpers to make sure the fix restores the old contract without breaking valid iterables.
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `rg`
+
+**def is_collection|def is_sequence_but_not_string|is_collection\(**
+
+"def is_collection|def is_sequence_but_not_string|is_collection\(" in *.py (src/marshmallow)
+
+<details>
+<summary>8 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:638:        if many and not utils.is_collection(value):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:785:        if not utils.is_collection(value):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py:831:        if not utils.is_collection(tuple_fields):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/utils.py:23:def is_sequence_but_not_string(obj) -> typing.TypeGuard[Sequence]:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/utils.py:28:def is_collection(obj) -> typing.TypeGuard[typing.Iterable]:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:421:        if only is not None and not is_collection(only):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:423:        if not is_collection(exclude):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:706:            partial_is_collection = is_collection(partial)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/utils.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/utils.py (lines 1-120)
+
+<details>
+<summary>120 lines</summary>
+
+```
+1. """Utility methods for marshmallow."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import datetime as dt
+6. import inspect
+7. import typing
+8. from collections.abc import Mapping, Sequence
+9. 
+10. from marshmallow.constants import missing
+11. 
+12. 
+13. def is_generator(obj) -> typing.TypeGuard[typing.Generator]:
+14.     """Return True if ``obj`` is a generator"""
+15.     return inspect.isgeneratorfunction(obj) or inspect.isgenerator(obj)
+16. 
+17. 
+18. def is_iterable_but_not_string(obj) -> typing.TypeGuard[typing.Iterable]:
+19.     """Return True if ``obj`` is an iterable object that isn't a string."""
+20.     return (hasattr(obj, "__iter__") and not hasattr(obj, "strip")) or is_generator(obj)
+21. 
+22. 
+23. def is_sequence_but_not_string(obj) -> typing.TypeGuard[Sequence]:
+24.     """Return True if ``obj`` is a sequence that isn't a string."""
+25.     return isinstance(obj, Sequence) and not isinstance(obj, (str, bytes))
+26. 
+27. 
+28. def is_collection(obj) -> typing.TypeGuard[typing.Iterable]:
+29.     """Return True if ``obj`` is a collection type, e.g list, tuple, queryset."""
+30.     return is_iterable_but_not_string(obj) and not isinstance(obj, Mapping)
+31. 
+32. 
+33. # https://stackoverflow.com/a/27596917
+34. def is_aware(datetime: dt.datetime) -> bool:
+35.     return (
+36.         datetime.tzinfo is not None and datetime.tzinfo.utcoffset(datetime) is not None
+37.     )
+38. 
+39. 
+40. def from_timestamp(value: typing.Any) -> dt.datetime:
+41.     if value is True or value is False:
+42.         raise ValueError("Not a valid POSIX timestamp")
+43.     value = float(value)
+44.     if value < 0:
+45.         raise ValueError("Not a valid POSIX timestamp")
+46. 
+47.     # Load a timestamp with utc as timezone to prevent using system timezone.
+48.     # Then set timezone to None, to let the Field handle adding timezone info.
+49.     try:
+50.         return dt.datetime.fromtimestamp(value, tz=dt.timezone.utc).replace(tzinfo=None)
+51.     except OverflowError as exc:
+52.         raise ValueError("Timestamp is too large") from exc
+53.     except OSError as exc:
+54.         raise ValueError("Error converting value to datetime") from exc
+55. 
+56. 
+57. def from_timestamp_ms(value: typing.Any) -> dt.datetime:
+58.     if value is True or value is False:
+59.         raise ValueError("Not a valid POSIX timestamp")
+60.     value = float(value)
+61.     return from_timestamp(value / 1000)
+62. 
+63. 
+64. def timestamp(
+65.     value: dt.datetime,
+66. ) -> float:
+67.     if not is_aware(value):
+68.         # When a date is naive, use UTC as zone info to prevent using system timezone.
+69.         value = value.replace(tzinfo=dt.timezone.utc)
+70.     return value.timestamp()
+71. 
+72. 
+73. def timestamp_ms(value: dt.datetime) -> float:
+74.     return timestamp(value) * 1000
+75. 
+76. 
+77. def ensure_text_type(val: str | bytes) -> str:
+78.     if isinstance(val, bytes):
+79.         val = val.decode("utf-8")
+80.     return str(val)
+81. 
+82. 
+83. def pluck(dictlist: list[dict[str, typing.Any]], key: str):
+84.     """Extracts a list of dictionary values from a list of dictionaries.
+85.     ::
+86. 
+87.         >>> dlist = [{'id': 1, 'name': 'foo'}, {'id': 2, 'name': 'bar'}]
+88.         >>> pluck(dlist, 'id')
+89.         [1, 2]
+90.     """
+91.     return [d[key] for d in dictlist]
+92. 
+93. 
+94. # Various utilities for pulling keyed values from objects
+95. 
+96. 
+97. def get_value(obj, key: int | str, default=missing):
+98.     """Helper for pulling a keyed value off various types of objects. Fields use
+99.     this method by default to access attributes of the source object. For object `x`
+100.     and attribute `i`, this method first tries to access `x[i]`, and then falls back to
+101.     `x.i` if an exception is raised.
+102. 
+103.     .. warning::
+104.         If an object `x` does not raise an exception when `x[i]` does not exist,
+105.         `get_value` will never check the value `x.i`. Consider overriding
+106.         `marshmallow.fields.Field.get_value` in this case.
+107.     """
+108.     if not isinstance(key, int) and "." in key:
+109.         return _get_value_for_keys(obj, key.split("."), default)
+110.     return _get_value_for_key(obj, key, default)
+111. 
+112. 
+113. def _get_value_for_keys(obj, keys, default):
+114.     if len(keys) == 1:
+115.         return _get_value_for_key(obj, keys[0], default)
+116.     return _get_value_for_keys(
+117.         _get_value_for_key(obj, keys[0], default), keys[1:], default
+118.     )
+119. 
+120.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `bash`
+
+**Run baseline repro tests in container**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo && docker run --rm -v "$(pwd):/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs
+
+```
+docker: invalid reference format
+
+Run 'docker run --help' for more information
+<exited with exit code 125>
+```
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### 💬 Copilot
+
+The baseline repro already exposed one thing: the requested `docker run "$DEPS_IMAGE"` path isn’t usable in this session, so I’m switching to the provided running container for validation. I’ve also got the second regression isolated: `NoneOf` now converts membership `TypeError`s into validation failures instead of treating them as “not contained.”
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### ✅ `bash`
+
+**Run repro tests in running container**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo && docker exec bugbash-a6a2d982 bash -lc 'cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs'
+
+<details>
+<summary>37 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field FAILED
+
+=================================== FAILURES ===================================
+__________ TestNestedSchema.test_invalid_type_passed_to_nested_field ___________
+
+self = <tests.test_schema.TestNestedSchema object at 0x7b714c1e3460>
+
+    def test_invalid_type_passed_to_nested_field(self):
+        class InnerSchema(Schema):
+            foo = fields.Raw()
+    
+        class MySchema(Schema):
+            inner = fields.Nested(InnerSchema, many=True)
+    
+        sch = MySchema()
+    
+        sch.load({"inner": [{"foo": 42}]})
+    
+        with pytest.raises(ValidationError) as excinfo:
+            sch.load({"inner": "invalid"})
+        errors = excinfo.value.messages
+        assert "inner" in errors
+>       assert errors["inner"] == ["Invalid type."]
+E       AssertionError: assert ['Not a valid list.'] == ['Invalid type.']
+E         
+E         At index 0 diff: 'Not a valid list.' != 'Invalid type.'
+E         
+E         Full diff:
+E           [
+E         -     'Invalid type.',
+E         +     'Not a valid list.',
+E           ]
+
+tests/test_schema.py:1964: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.48s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `rg`
+
+**except TypeError|ValidationError\(self\._format_error\(value\)\) from error|class OneOf|def __call__**
+
+"except TypeError|ValidationError\(self\._format_error\(value\)\) from error|class OneOf|def __call__" (src/marshmallow/validate.py)
+
+<details>
+<summary>21 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:42:    def __call__(self, value: typing.Any) -> typing.Any: ...
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:71:    def __call__(self, value: typing.Any) -> typing.Any:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:177:        def __call__(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:218:    def __call__(self, value: str) -> str:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:285:    def __call__(self, value: str) -> str:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:364:    def __call__(self, value: _T) -> _T:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:430:    def __call__(self, value: _SizedT) -> _SizedT:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:470:    def __call__(self, value: _T) -> _T:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:512:    def __call__(self, value: str) -> str: ...
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:515:    def __call__(self, value: bytes) -> bytes: ...
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:517:    def __call__(self, value):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:549:    def __call__(self, value: _T) -> _T:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:579:    def __call__(self, value: typing.Any) -> typing.Any:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:583:        except TypeError as error:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:584:            raise ValidationError(self._format_error(value)) from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:589:class OneOf(Validator):
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:621:    def __call__(self, value: typing.Any) -> typing.Any:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:625:        except TypeError as error:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:626:            raise ValidationError(self._format_error(value)) from error
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:679:    def __call__(self, value: typing.Sequence[_T]) -> typing.Sequence[_T]:
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py:704:    def __call__(self, value: typing.Sequence[_T]) -> typing.Sequence[_T]:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py (lines 620-700)
+
+<details>
+<summary>81 lines</summary>
+
+```
+620. 
+621.     def __call__(self, value: typing.Any) -> typing.Any:
+622.         try:
+623.             if value not in self.choices:
+624.                 raise ValidationError(self._format_error(value))
+625.         except TypeError as error:
+626.             raise ValidationError(self._format_error(value)) from error
+627. 
+628.         return value
+629. 
+630.     def options(
+631.         self,
+632.         valuegetter: str | typing.Callable[[typing.Any], typing.Any] = str,
+633.     ) -> typing.Iterable[tuple[typing.Any, str]]:
+634.         """Return a generator over the (value, label) pairs, where value
+635.         is a string associated with each choice. This convenience method
+636.         is useful to populate, for instance, a form select field.
+637. 
+638.         :param valuegetter: Can be a callable or a string. In the former case, it must
+639.             be a one-argument callable which returns the value of a
+640.             choice. In the latter case, the string specifies the name
+641.             of an attribute of the choice objects. Defaults to `str()`.
+642.         """
+643.         valuegetter = valuegetter if callable(valuegetter) else attrgetter(valuegetter)
+644.         choices = tuple(self.choices)
+645.         labels = tuple(self.labels)
+646.         # Pad labels with empty strings if fewer than choices, truncate if more
+647.         padded_labels = labels[: len(choices)] + ("",) * max(
+648.             0, len(choices) - len(labels)
+649.         )
+650. 
+651.         return (
+652.             (valuegetter(choice), label)
+653.             for choice, label in zip(choices, padded_labels, strict=True)
+654.         )
+655. 
+656. 
+657. class ContainsOnly(OneOf):
+658.     """Validator which succeeds if ``value`` is a sequence and each element
+659.     in the sequence is also in the sequence passed as ``choices``. Empty input
+660.     is considered valid.
+661. 
+662.     :param choices: Same as :class:`OneOf`.
+663.     :param labels: Same as :class:`OneOf`.
+664.     :param error: Same as :class:`OneOf`.
+665. 
+666.     .. versionchanged:: 3.0.0b2
+667.         Duplicate values are considered valid.
+668.     .. versionchanged:: 3.0.0b2
+669.         Empty input is considered valid. Use `validate.Length(min=1) <marshmallow.validate.Length>`
+670.         to validate against empty inputs.
+671.     """
+672. 
+673.     default_message = "One or more of the choices you made was not in: {choices}."
+674. 
+675.     def _format_error(self, value: typing.Sequence[typing.Any]) -> str:
+676.         value_text = ", ".join(str(val) for val in value)
+677.         return super()._format_error(value_text)
+678. 
+679.     def __call__(self, value: typing.Sequence[_T]) -> typing.Sequence[_T]:
+680.         # We can't use set.issubset because does not handle unhashable types
+681.         for val in value:
+682.             if val not in self.choices:
+683.                 raise ValidationError(self._format_error(value))
+684.         return value
+685. 
+686. 
+687. class ContainsNoneOf(NoneOf):
+688.     """Validator which fails if ``value`` is a sequence and any element
+689.     in the sequence is a member of the sequence passed as ``iterable``. Empty input
+690.     is considered valid.
+691. 
+692.     :param iterable: Same as :class:`NoneOf`.
+693.     :param error: Same as :class:`NoneOf`.
+694. 
+695.     .. versionadded:: 3.6.0
+696.     """
+697. 
+698.     default_message = "One or more of the choices you made was in: {values}."
+699. 
+700.     def _format_error(self, value: typing.Sequence[typing.Any]) -> str:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 33s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py (lines 700-860)
+
+<details>
+<summary>161 lines</summary>
+
+```
+700.             return ret_l
+701.         ret_d = self.dict_class()
+702.         # Check data is a dict
+703.         if not isinstance(data, Mapping):
+704.             error_store.store_error([self.error_messages["type"]], index=index)
+705.         else:
+706.             partial_is_collection = is_collection(partial)
+707.             for attr_name, field_obj in self.load_fields.items():
+708.                 field_name = (
+709.                     field_obj.data_key if field_obj.data_key is not None else attr_name
+710.                 )
+711.                 raw_value = data.get(field_name, missing)
+712.                 if raw_value is missing:
+713.                     # Ignore missing field if we're allowed to.
+714.                     if partial is True or (
+715.                         partial_is_collection and attr_name in partial
+716.                     ):
+717.                         continue
+718.                 d_kwargs = {}
+719.                 # Allow partial loading of nested schemas.
+720.                 if partial_is_collection:
+721.                     prefix = attr_name + "."
+722.                     len_prefix = len(prefix)
+723.                     sub_partial = [
+724.                         f[len_prefix:] for f in partial if f.startswith(prefix)
+725.                     ]
+726.                     d_kwargs["partial"] = sub_partial
+727.                 elif partial is not None:
+728.                     d_kwargs["partial"] = partial
+729. 
+730.                 def getter(
+731.                     val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs
+732.                 ):
+733.                     return field_obj.deserialize(
+734.                         val,
+735.                         field_name,
+736.                         data,
+737.                         **d_kwargs,
+738.                     )
+739. 
+740.                 value = self._call_and_store(
+741.                     getter_func=getter,
+742.                     data=raw_value,
+743.                     field_name=field_name,
+744.                     error_store=error_store,
+745.                     index=index,
+746.                 )
+747.                 if value is not missing:
+748.                     key = field_obj.attribute or attr_name
+749.                     set_value(ret_d, key, value)
+750.             if unknown != EXCLUDE:
+751.                 fields = {
+752.                     field_obj.data_key if field_obj.data_key is not None else field_name
+753.                     for field_name, field_obj in self.load_fields.items()
+754.                 }
+755.                 for key in set(data) - fields:
+756.                     value = data[key]
+757.                     if unknown == INCLUDE:
+758.                         ret_d[key] = value
+759.                     elif unknown == RAISE:
+760.                         error_store.store_error(
+761.                             [self.error_messages["unknown"]],
+762.                             key,
+763.                             (index if index_errors else None),
+764.                         )
+765.         return ret_d
+766. 
+767.     def load(
+768.         self,
+769.         data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],
+770.         *,
+771.         many: bool | None = None,
+772.         partial: bool | types.StrSequenceOrSet | None = None,
+773.         unknown: types.UnknownOption | None = None,
+774.     ):
+775.         """Deserialize a data structure to an object defined by this Schema's fields.
+776. 
+777.         :param data: The data to deserialize.
+778.         :param many: Whether to deserialize `data` as a collection. If `None`, the
+779.             value for `self.many` is used.
+780.         :param partial: Whether to ignore missing fields and not require
+781.             any fields declared. Propagates down to ``Nested`` fields as well. If
+782.             its value is an iterable, only missing fields listed in that iterable
+783.             will be ignored. Use dot delimiters to specify nested fields.
+784.         :param unknown: Whether to exclude, include, or raise an error for unknown
+785.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+786.             If `None`, the value for `self.unknown` is used.
+787.         :return: Deserialized data
+788. 
+789.         .. versionchanged:: 3.0.0b7
+790.             This method returns the deserialized data rather than a ``(data, errors)`` tuple.
+791.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+792.             if invalid data are passed.
+793.         """
+794.         return self._do_load(
+795.             data, many=many, partial=partial, unknown=unknown, postprocess=True
+796.         )
+797. 
+798.     def loads(
+799.         self,
+800.         s: str | bytes | bytearray,
+801.         /,
+802.         *,
+803.         many: bool | None = None,
+804.         partial: bool | types.StrSequenceOrSet | None = None,
+805.         unknown: types.UnknownOption | None = None,
+806.         **kwargs,
+807.     ):
+808.         """Same as :meth:`load`, except it uses `marshmallow.Schema.Meta.render_module` to deserialize
+809.         the passed string before passing data to :meth:`load`.
+810. 
+811.         :param s: A string of the data to deserialize.
+812.         :param many: Whether to deserialize `obj` as a collection. If `None`, the
+813.             value for `self.many` is used.
+814.         :param partial: Whether to ignore missing fields and not require
+815.             any fields declared. Propagates down to ``Nested`` fields as well. If
+816.             its value is an iterable, only missing fields listed in that iterable
+817.             will be ignored. Use dot delimiters to specify nested fields.
+818.         :param unknown: Whether to exclude, include, or raise an error for unknown
+819.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+820.             If `None`, the value for `self.unknown` is used.
+821.         :return: Deserialized data
+822. 
+823.         .. versionchanged:: 3.0.0b7
+824.             This method returns the deserialized data rather than a ``(data, errors)`` tuple.
+825.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+826.             if invalid data are passed.
+827.         .. versionchanged:: 4.0.0
+828.             Rename ``json_module`` parameter to ``s``.
+829.         """
+830.         data = self.opts.render_module.loads(s, **kwargs)
+831.         return self.load(data, many=many, partial=partial, unknown=unknown)
+832. 
+833.     def _run_validator(
+834.         self,
+835.         validator_func: types.SchemaValidator,
+836.         output,
+837.         *,
+838.         original_data,
+839.         error_store: ErrorStore,
+840.         many: bool,
+841.         partial: bool | types.StrSequenceOrSet | None,
+842.         unknown: types.UnknownOption | None,
+843.         pass_original: bool,
+844.         index: int | None = None,
+845.     ):
+846.         try:
+847.             if pass_original:  # Pass original, raw data (before unmarshalling)
+848.                 validator_func(
+849.                     output, original_data, partial=partial, many=many, unknown=unknown
+850.                 )
+851.             else:
+852.                 validator_func(output, partial=partial, many=many, unknown=unknown)
+853.         except ValidationError as err:
+854.             field_name = err.field_name
+855.             data_key: str
+856.             if field_name == SCHEMA:
+857.                 data_key = SCHEMA
+858.             else:
+859.                 field_obj: Field | None = None
+860.                 try:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 33s</sub>
+
+### ✅ `rg`
+
+**def load\(|def loads\(|_do_load\(|_deserialize\(**
+
+"def load\(|def loads\(|_do_load\(|_deserialize\(" (src/marshmallow/schema.py)
+
+<details>
+<summary>8 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:656:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:690:                    self._deserialize(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:767:    def load(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:794:        return self._do_load(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:798:    def loads(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:899:            self._do_load(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:908:    def _do_load(
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py:957:            result = self._deserialize(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/schema.py (lines 900-980)
+
+<details>
+<summary>81 lines</summary>
+
+```
+900.                 data, many=many, partial=partial, unknown=unknown, postprocess=False
+901.             )
+902.         except ValidationError as exc:
+903.             return typing.cast("dict[str, list[str]]", exc.messages)
+904.         return {}
+905. 
+906.     ##### Private Helpers #####
+907. 
+908.     def _do_load(
+909.         self,
+910.         data: (Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]]),
+911.         *,
+912.         many: bool | None = None,
+913.         partial: bool | types.StrSequenceOrSet | None = None,
+914.         unknown: types.UnknownOption | None = None,
+915.         postprocess: bool = True,
+916.     ):
+917.         """Deserialize `data`, returning the deserialized result.
+918.         This method is private API.
+919. 
+920.         :param data: The data to deserialize.
+921.         :param many: Whether to deserialize `data` as a collection. If `None`, the
+922.             value for `self.many` is used.
+923.         :param partial: Whether to validate required fields. If its
+924.             value is an iterable, only fields listed in that iterable will be
+925.             ignored will be allowed missing. If `True`, all fields will be allowed missing.
+926.             If `None`, the value for `self.partial` is used.
+927.         :param unknown: Whether to exclude, include, or raise an error for unknown
+928.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+929.             If `None`, the value for `self.unknown` is used.
+930.         :param postprocess: Whether to run post_load methods..
+931.         :return: Deserialized data
+932.         """
+933.         error_store = ErrorStore()
+934.         errors: dict[str, list[str]] = {}
+935.         many = self.many if many is None else bool(many)
+936.         unknown = self.unknown if unknown is None else unknown
+937.         if partial is None:
+938.             partial = self.partial
+939.         # Run preprocessors
+940.         if self._hooks[PRE_LOAD]:
+941.             try:
+942.                 processed_data = self._invoke_load_processors(
+943.                     PRE_LOAD,
+944.                     data,
+945.                     many=many,
+946.                     original_data=data,
+947.                     partial=partial,
+948.                     unknown=unknown,
+949.                 )
+950.             except ValidationError as err:
+951.                 errors = err.normalized_messages()
+952.                 result: list | dict | None = None
+953.         else:
+954.             processed_data = data
+955.         if not errors:
+956.             # Deserialize data
+957.             result = self._deserialize(
+958.                 processed_data,
+959.                 error_store=error_store,
+960.                 many=many,
+961.                 partial=partial,
+962.                 unknown=unknown,
+963.             )
+964.             # Run field-level validation
+965.             self._invoke_field_validators(
+966.                 error_store=error_store, data=result, many=many
+967.             )
+968.             # Run schema-level validation
+969.             if self._hooks[VALIDATES_SCHEMA]:
+970.                 field_errors = bool(error_store.errors)
+971.                 self._invoke_schema_validators(
+972.                     error_store=error_store,
+973.                     pass_collection=True,
+974.                     data=result,
+975.                     original_data=data,
+976.                     many=many,
+977.                     partial=partial,
+978.                     unknown=unknown,
+979.                     field_errors=field_errors,
+980.                 )
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 1s</sub>
+
+### 💬 Copilot
+
+I’ve got the patch shape: make `Nested(many=True)` use the same type gate as schema-level `many` loading, and stop `NoneOf` from turning Python membership `TypeError`s into false validation failures.
+
+---
+
+<sub>⏱️ 2m 1s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py\n@@\n     def _test_collection(self, value: typing.Any) -> None:\n         many = self.schema.many or self.many\n-        if many and not utils.is_collection(value):\n-            raise self.make_error(\"invalid\")\n+        if many and not utils.is_sequence_but_not_string(value):\n+            raise self.make_error(\"type\")\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/fields.py
+```
+
+
+---
+
+<sub>⏱️ 2m 3s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py\n@@\n     def __call__(self, value: typing.Any) -> typing.Any:\n         try:\n             if value in self.iterable:\n                 raise ValidationError(self._format_error(value))\n-        except TypeError as error:\n-            raise ValidationError(self._format_error(value)) from error\n+        except TypeError:\n+            pass\n \n         return value\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo/src/marshmallow/validate.py
+```
+
+
+---
+
+<sub>⏱️ 2m 24s</sub>
+
+### ✅ `bash`
+
+**Run requested tests in container**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo && docker exec bugbash-a6a2d982 bash -lc 'cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs'
+
+<details>
+<summary>17 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] PASSED
+tests/test_validate.py::test_noneof PASSED
+
+============================== 9 passed in 0.06s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 23s</sub>
+
+### ✅ `bash`
+
+**Show current source diff**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo && git --no-pager diff -- src/marshmallow/fields.py src/marshmallow/validate.py
+
+<details>
+<summary>27 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 0bfebae..d6aadd1 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -635,8 +635,8 @@ class Nested(Field):
+ 
+     def _test_collection(self, value: typing.Any) -> None:
+         many = self.schema.many or self.many
+-        if many and not utils.is_collection(value):
+-            raise self.make_error("invalid")
++        if many and not utils.is_sequence_but_not_string(value):
++            raise self.make_error("type")
+ 
+     def _load(
+         self,
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index dff18f2..3463a47 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -580,8 +580,8 @@ class NoneOf(Validator):
+         try:
+             if value in self.iterable:
+                 raise ValidationError(self._format_error(value))
+-        except TypeError as error:
+-            raise ValidationError(self._format_error(value)) from error
++        except TypeError:
++            pass
+ 
+         return value
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 29s</sub>
+
+### 💬 Copilot
+
+The focused repro is green. I’m doing one broader pass over the two impacted test modules to make sure the contract change stays local to nested fields and `NoneOf`.
+
+---
+
+<sub>⏱️ 2m 30s</sub>
+
+### ✅ `bash`
+
+**Run schema and validate test modules**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo && docker exec bugbash-a6a2d982 bash -lc 'cd /repo && python3 -m pytest tests/test_schema.py tests/test_validate.py -q'
+
+<details>
+<summary>8 lines</summary>
+
+```
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 68%]
+........................................................................ [ 85%]
+............................................................             [100%]
+420 passed in 0.60s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 35s</sub>
+
+### ✅ `bash`
+
+**Show final repository diff**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo && git --no-pager diff
+
+<details>
+<summary>27 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 0bfebae..d6aadd1 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -635,8 +635,8 @@ class Nested(Field):
+ 
+     def _test_collection(self, value: typing.Any) -> None:
+         many = self.schema.many or self.many
+-        if many and not utils.is_collection(value):
+-            raise self.make_error("invalid")
++        if many and not utils.is_sequence_but_not_string(value):
++            raise self.make_error("type")
+ 
+     def _load(
+         self,
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index dff18f2..3463a47 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -580,8 +580,8 @@ class NoneOf(Validator):
+         try:
+             if value in self.iterable:
+                 raise ValidationError(self._format_error(value))
+-        except TypeError as error:
+-            raise ValidationError(self._format_error(value)) from error
++        except TypeError:
++            pass
+ 
+         return value
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 45s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in two places:
+
+1. `Nested(many=True)` now uses the same sequence type gate as schema-level `many` deserialization and raises the field’s `"Invalid type."` error instead of the generic list message.
+2. `validate.NoneOf` no longer turns membership `TypeError`s into `"Invalid input."` failures, so incompatible values like empty collections against string iterables pass through again.
+
+**Patch:**
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 0bfebae..d6aadd1 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -635,8 +635,8 @@ class Nested(Field):
+ 
+     def _test_collection(self, value: typing.Any) -\> None:
+         many = self.schema.many or self.many
+-        if many and not utils.is_collection(value):
+-            raise self.make_error("invalid")
++        if many and not utils.is_sequence_but_not_string(value):
++            raise self.make_error("type")
+ 
+     def _load(
+         self,
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index dff18f2..3463a47 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -580,8 +580,8 @@ class NoneOf(Validator):
+         try:
+             if value in self.iterable:
+                 raise ValidationError(self._format_error(value))
+-        except TypeError as error:
+-            raise ValidationError(self._format_error(value)) from error
++        except TypeError:
++            pass
+ 
+         return value
+```
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

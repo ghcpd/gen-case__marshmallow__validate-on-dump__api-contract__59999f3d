@@ -1,0 +1,54 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: marshmallow-code/marshmallow
+- Local repo: /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo  (read & edit files here)
+- Docker container: bugbash-a6a2d982  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Validation error messages changed after upgrading to latest version
+
+After upgrading marshmallow to the latest version, several of our integration tests started failing. It seems like the error messages returned when you pass the wrong type of data to a nested field have changed.
+
+Previously, when we passed something like a string or a number where a list of objects was expected, we'd get back an error saying the type was invalid. Now instead, we're getting a message about it not being a valid list. This is breaking our frontend because we parse those error messages and show them to users, and our string matching is no longer working.
+
+Additionally, we have a validation pipeline that uses the `NoneOf` validator, and it started raising unexpected validation errors when checking empty collections against an empty string iterable. This used to just pass through silently, but now it blows up with a generic "Invalid input" error. We're not sure if this is related to some change in Python's type coercion behavior or maybe a dependency update?
+
+**Environment:**
+- Python 3.10.12
+- marshmallow latest from pip (just upgraded today)
+- Ubuntu 22.04
+- Running inside Docker with locale set to en_US.UTF-8
+
+I thought maybe it was a locale or encoding issue at first since the error strings changed, but that doesn't really make sense. Could this be related to some upstream change in one of the dependencies? We haven't changed anything in our code.
+
+This is blocking our CI pipeline and we had to pin back to the previous version for now. Would appreciate any guidance on whether this is intentional or a regression.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-a6a2d982 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-a6a2d982 bash -c "cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-a6a2d982 bash -c "cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_gpt-5.4_ecf5ow5t/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
