@@ -580,8 +580,8 @@ class NoneOf(Validator):
         try:
             if value in self.iterable:
                 raise ValidationError(self._format_error(value))
-        except TypeError as error:
-            raise ValidationError(self._format_error(value)) from error
+        except TypeError:
+            pass
 
         return value
 
