@@ -636,7 +636,7 @@ class Nested(Field):
     def _test_collection(self, value: typing.Any) -> None:
         many = self.schema.many or self.many
         if many and not utils.is_collection(value):
-            raise self.make_error("invalid")
+            raise self.make_error("type")
 
     def _load(
         self,

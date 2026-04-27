@@ -1,0 +1,722 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `186f58ff-6bfb-4379-82fc-a6794d5b4d31`  
+> - **Started:** 4/27/2026, 11:26:57 AM  
+> - **Duration:** 1m 34s  
+> - **Exported:** 4/27/2026, 11:28:31 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_167af0bf.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_167af0bf.txt.**
+
+/tmp/prompt_167af0bf.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo  (read & edit files here)
+8. - Docker container: bugbash-18b3433a  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Validation error messages changed after upgrading to latest version
+12. 
+13. After upgrading marshmallow to the latest version, several of our integration tests started failing. It seems like the error messages returned when you pass the wrong type of data to a nested field have changed.
+14. 
+15. Previously, when we passed something like a string or a number where a list of objects was expected, we'd get back an error saying the type was invalid. Now instead, we're getting a message about it not being a valid list. This is breaking our frontend because we parse those error messages and show them to users, and our string matching is no longer working.
+16. 
+17. Additionally, we have a validation pipeline that uses the `NoneOf` validator, and it started raising unexpected validation errors when checking empty collections against an empty string iterable. This used to just pass through silently, but now it blows up with a generic "Invalid input" error. We're not sure if this is related to some change in Python's type coercion behavior or maybe a dependency update?
+18. 
+19. **Environment:**
+20. - Python 3.10.12
+21. - marshmallow latest from pip (just upgraded today)
+22. - Ubuntu 22.04
+23. - Running inside Docker with locale set to en_US.UTF-8
+24. 
+25. I thought maybe it was a locale or encoding issue at first since the error strings changed, but that doesn't really make sense. Could this be related to some upstream change in one of the dependencies? We haven't changed anything in our code.
+26. 
+27. This is blocking our CI pipeline and we had to pin back to the previous version for now. Would appreciate any guidance on whether this is intentional or a regression.
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-18b3433a bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-18b3433a bash -c "cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-18b3433a bash -c "cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src
+
+```
+marshmallow
+```
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow
+
+<details>
+<summary>14 lines</summary>
+
+```
+__init__.py
+class_registry.py
+constants.py
+decorators.py
+error_store.py
+exceptions.py
+experimental
+fields.py
+orderedset.py
+py.typed
+schema.py
+types.py
+utils.py
+validate.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `bash`
+
+**Check recent commits**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo && git log --oneline -10
+
+```
+a7e75f7 (HEAD -> main) Buggy baseline (mutation applied)
+7f07e27 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `bash`
+
+**See what changed in buggy commit**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo && git diff HEAD~1 HEAD --stat
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `bash`
+
+**See the buggy diff**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo && git diff 7f07e27 a7e75f7
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### 💬 Copilot
+
+No diff shown - let me look at the two key areas mentioned in the issue: nested field type validation and NoneOf validator.
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `grep`
+
+**invalid|type.*error|not a valid**
+
+"invalid|type.*error|not a valid" in src/marshmallow/fields.py
+
+<details>
+<summary>30 matches</summary>
+
+```
+./src/marshmallow/fields.py:103:    error_messages: types.ErrorMessages | None
+./src/marshmallow/fields.py:138:        that are invalid variable names, unsuitable for field names. In most cases,
+./src/marshmallow/fields.py:153:        validation/deserialization. If set to `False` (the default), `None` is considered invalid input.
+./src/marshmallow/fields.py:186:    default_error_messages: types.ErrorMessages = {
+./src/marshmallow/fields.py:189:        "validator_failed": "Invalid value.",
+./src/marshmallow/fields.py:210:        error_messages: types.ErrorMessages | None = None,
+./src/marshmallow/fields.py:235:        messages: types.ErrorMessages = {}
+./src/marshmallow/fields.py:375:        :raise ValidationError: If an invalid value is passed or if a required value
+./src/marshmallow/fields.py:537:    default_error_messages = {"type": "Invalid type.", "invalid": "Not a valid list."}
+./src/marshmallow/fields.py:629:        # if an invalid schema name was passed
+./src/marshmallow/fields.py:639:            raise self.make_error("invalid")
+./src/marshmallow/fields.py:752:    default_error_messages = {"invalid": "Not a valid list."}
+./src/marshmallow/fields.py:786:            raise self.make_error("invalid")
+./src/marshmallow/fields.py:823:    default_error_messages = {"invalid": "Not a valid tuple."}
+./src/marshmallow/fields.py:878:            raise self.make_error("invalid")
+./src/marshmallow/fields.py:906:        "invalid": "Not a valid string.",
+./src/marshmallow/fields.py:907:        "invalid_utf8": "Not a valid utf-8 string.",
+./src/marshmallow/fields.py:917:            raise self.make_error("invalid")
+./src/marshmallow/fields.py:921:            raise self.make_error("invalid_utf8") from error
+./src/marshmallow/fields.py:928:    default_error_messages = {"invalid_uuid": "Not a valid UUID."}
+./src/marshmallow/fields.py:938:        except (ValueError, AttributeError, TypeError) as error:
+./src/marshmallow/fields.py:939:            raise self.make_error("invalid_uuid") from error
+./src/marshmallow/fields.py:973:        "invalid": "Not a valid number.",
+./src/marshmallow/fields.py:989:            raise self.make_error("invalid", input=value)
+./src/marshmallow/fields.py:992:        except (TypeError, ValueError) as error:
+./src/marshmallow/fields.py:993:            raise self.make_error("invalid", input=value) from error
+./src/marshmallow/fields.py:1022:    default_error_messages = {"invalid": "Not a valid integer."}
+./src/marshmallow/fields.py:1037:            raise self.make_error("invalid", input=value)
+./src/marshmallow/fields.py:1147:        except decimal.InvalidOperation as error:
+./src/marshmallow/fields.py:1148:            raise self.make_error("invalid") from error
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `grep`
+
+**class NoneOf|class.*Validator**
+
+"class NoneOf|class.*Validator" in src/marshmallow/validate.py
+
+<details>
+<summary>11 matches</summary>
+
+```
+./src/marshmallow/validate.py:19:class Validator(ABC):
+./src/marshmallow/validate.py:45:class And(Validator):
+./src/marshmallow/validate.py:88:class URL(Validator):
+./src/marshmallow/validate.py:247:class Email(Validator):
+./src/marshmallow/validate.py:303:class Range(Validator):
+./src/marshmallow/validate.py:383:class Length(Validator):
+./src/marshmallow/validate.py:449:class Equal(Validator):
+./src/marshmallow/validate.py:476:class Regexp(Validator):
+./src/marshmallow/validate.py:524:class Predicate(Validator):
+./src/marshmallow/validate.py:558:class NoneOf(Validator):
+./src/marshmallow/validate.py:589:class OneOf(Validator):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/fields.py (lines 530-650)
+
+<details>
+<summary>121 lines</summary>
+
+```
+530.         If `True | False` nested `[nested_field].schema.many` is overridden.
+531.     :param unknown: Whether to exclude, include, or raise an error for unknown
+532.         fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+533.     :param kwargs: The same keyword arguments that :class:`Field` receives.
+534.     """
+535. 
+536.     #: Default error messages.
+537.     default_error_messages = {"type": "Invalid type.", "invalid": "Not a valid list."}
+538. 
+539.     def __init__(
+540.         self,
+541.         nested: (
+542.             Schema
+543.             | SchemaMeta
+544.             | str
+545.             | dict[str, Field]
+546.             | typing.Callable[[], Schema | SchemaMeta | str | dict[str, Field]]
+547.         ),
+548.         *,
+549.         only: types.StrSequenceOrSet | None = None,
+550.         exclude: types.StrSequenceOrSet = (),
+551.         many: bool | None = None,
+552.         unknown: types.UnknownOption | None = None,
+553.         **kwargs: Unpack[_BaseFieldKwargs],
+554.     ):
+555.         # Raise error if only or exclude is passed as string, not list of strings
+556.         if only is not None and not utils.is_sequence_but_not_string(only):
+557.             raise StringNotCollectionError('"only" should be a collection of strings.')
+558.         if not utils.is_sequence_but_not_string(exclude):
+559.             raise StringNotCollectionError(
+560.                 '"exclude" should be a collection of strings.'
+561.             )
+562.         self.nested = nested
+563.         self.only = only
+564.         self.exclude = exclude
+565.         self.many = many
+566.         self.unknown = unknown
+567.         self._schema: Schema | None = None  # Cached Schema instance
+568.         super().__init__(**kwargs)
+569. 
+570.     @property
+571.     def schema(self) -> Schema:
+572.         """The nested Schema object."""
+573.         if not self._schema:
+574.             # defer the import of `marshmallow.schema` to avoid circular imports
+575.             from marshmallow.schema import Schema, SchemaMeta  # noqa: PLC0415
+576. 
+577.             nested = self.nested
+578.             if callable(nested) and not isinstance(nested, SchemaMeta):
+579.                 nested = nested()
+580. 
+581.             if isinstance(nested, dict):
+582.                 nested = Schema.from_dict(nested)
+583. 
+584.             if isinstance(nested, Schema):
+585.                 self._schema = copy.copy(nested)
+586.                 # Respect only and exclude and many passed from parent and re-initialize fields
+587.                 set_class = typing.cast("type[set]", self._schema.set_class)
+588.                 if self.only is not None:
+589.                     if self._schema.only is not None:
+590.                         original = self._schema.only
+591.                     else:  # only=None -> all fields
+592.                         original = self._schema.fields.keys()
+593.                     self._schema.only = set_class(self.only) & set_class(original)
+594.                 if self.exclude:
+595.                     original = self._schema.exclude
+596.                     self._schema.exclude = set_class(self.exclude) | set_class(original)
+597.                 if self.many is not None:
+598.                     self._schema.many = self.many
+599.                 self._schema._init_fields()
+600.             else:
+601.                 if isinstance(nested, type) and issubclass(nested, Schema):
+602.                     schema_class: type[Schema] = nested
+603.                 elif not isinstance(nested, (str, bytes)):
+604.                     raise ValueError(
+605.                         "`Nested` fields must be passed a "
+606.                         f"`Schema`, not {nested.__class__}."
+607.                     )
+608.                 else:
+609.                     schema_class = class_registry.get_class(nested, all=False)
+610.                 self._schema = schema_class(
+611.                     many=bool(self.many),
+612.                     only=self.only,
+613.                     exclude=self.exclude,
+614.                     load_only=self._nested_normalized_option("load_only"),
+615.                     dump_only=self._nested_normalized_option("dump_only"),
+616.                 )
+617.         return self._schema
+618. 
+619.     def _nested_normalized_option(self, option_name: str) -> list[str]:
+620.         nested_field = f"{self.name}."
+621.         return [
+622.             field.split(nested_field, 1)[1]
+623.             for field in getattr(self.root, option_name, set())
+624.             if field.startswith(nested_field)
+625.         ]
+626. 
+627.     def _serialize(self, nested_obj, attr, obj, **kwargs):
+628.         # Load up the schema first. This allows a RegistryError to be raised
+629.         # if an invalid schema name was passed
+630.         schema = self.schema
+631.         if nested_obj is None:
+632.             return None
+633.         many = schema.many or self.many
+634.         return schema.dump(nested_obj, many=many)
+635. 
+636.     def _test_collection(self, value: typing.Any) -> None:
+637.         many = self.schema.many or self.many
+638.         if many and not utils.is_collection(value):
+639.             raise self.make_error("invalid")
+640. 
+641.     def _load(
+642.         self,
+643.         value: typing.Any,
+644.         partial: bool | types.StrSequenceOrSet | None = None,  # noqa: FBT001
+645.     ):
+646.         try:
+647.             valid_data = self.schema.load(value, unknown=self.unknown, partial=partial)
+648.         except ValidationError as error:
+649.             raise ValidationError(
+650.                 error.messages, valid_data=error.valid_data
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/validate.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/validate.py (lines 558-590)
+
+<details>
+<summary>33 lines</summary>
+
+```
+558. class NoneOf(Validator):
+559.     """Validator which fails if ``value`` is a member of ``iterable``.
+560. 
+561.     :param iterable: A sequence of invalid values.
+562.     :param error: Error message to raise in case of a validation error. Can be
+563.         interpolated using `{input}` and `{values}`.
+564.     """
+565. 
+566.     default_message = "Invalid input."
+567. 
+568.     def __init__(self, iterable: typing.Iterable, *, error: str | None = None):
+569.         self.iterable = iterable
+570.         self.values_text = ", ".join(str(each) for each in self.iterable)
+571.         self.error: str = error or self.default_message
+572. 
+573.     def _repr_args(self) -> str:
+574.         return f"iterable={self.iterable!r}"
+575. 
+576.     def _format_error(self, value: typing.Any) -> str:
+577.         return self.error.format(input=value, values=self.values_text)
+578. 
+579.     def __call__(self, value: typing.Any) -> typing.Any:
+580.         try:
+581.             if value in self.iterable:
+582.                 raise ValidationError(self._format_error(value))
+583.         except TypeError as error:
+584.             raise ValidationError(self._format_error(value)) from error
+585. 
+586.         return value
+587. 
+588. 
+589. class OneOf(Validator):
+590.     """Validator which succeeds if ``value`` is a member of ``choices``.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### 💬 Copilot
+
+Let me run the tests first to see the failures:
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### ✅ `bash`
+
+**Run failing tests**
+
+$ docker exec bugbash-18b3433a bash -c "cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_validate.py::test_noneof -xvs 2>&1 | tail -40"
+
+<details>
+<summary>32 lines</summary>
+
+```
+collecting ... collected 2 items
+
+tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field FAILED
+
+=================================== FAILURES ===================================
+__________ TestNestedSchema.test_invalid_type_passed_to_nested_field ___________
+
+self = <tests.test_schema.TestNestedSchema object at 0x77ac15567640>
+
+    def test_invalid_type_passed_to_nested_field(self):
+        class InnerSchema(Schema):
+            foo = fields.Raw()
+    
+        class MySchema(Schema):
+            inner = fields.Nested(InnerSchema, many=True)
+    
+        sch = MySchema()
+    
+        sch.load({"inner": [{"foo": 42}]})
+    
+        with pytest.raises(ValidationError) as excinfo:
+            sch.load({"inner": "invalid"})
+        errors = excinfo.value.messages
+        assert "inner" in errors
+>       assert errors["inner"] == ["Invalid type."]
+E       AssertionError: assert ['Not a valid list.'] == ['Invalid type.']
+E         
+E         At index 0 diff: 'Not a valid list.' != 'Invalid type.'
+E         
+E         Full diff:
+E           [
+E         -     'Invalid type.',
+E         +     'Not a valid list.',
+E           ]
+
+tests/test_schema.py:1964: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.48s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 8s</sub>
+
+### 💬 Copilot
+
+Now I can see both issues clearly. Let me fix them:
+
+1. `fields.py:639` — `_test_collection` should use `"type"` error key, not `"invalid"`
+2. `validate.py:583-584` — `NoneOf.__call__` should not raise ValidationError on TypeError (value is clearly not in iterable)
+
+---
+
+<sub>⏱️ 1m 8s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/fields.py
+
+```
+File /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/fields.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 8s</sub>
+
+### ❌ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/validate.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/validate.py
+
+```
+Multiple matches found
+```
+
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### ✅ `grep`
+
+**except TypeError**
+
+"except TypeError" in src/marshmallow/validate.py
+
+```
+./src/marshmallow/validate.py:583:        except TypeError as error:
+./src/marshmallow/validate.py:625:        except TypeError as error:
+```
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/validate.py.**
+
+/tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/validate.py
+
+```
+File /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo/src/marshmallow/validate.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 22s</sub>
+
+### 💬 Copilot
+
+Now run all the specified tests:
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `bash`
+
+**Run all specified tests**
+
+$ docker exec bugbash-18b3433a bash -c "cd /repo && python3 -m pytest tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] tests/test_validate.py::test_noneof -xvs 2>&1 | tail -30"
+
+<details>
+<summary>17 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_schema.py::TestNestedSchema::test_invalid_type_passed_to_nested_field PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1.2] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[1] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[False] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[lol] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val3] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val4] PASSED
+tests/test_schema.py::test_load_many_in_nested_invalid_input_type[val5] PASSED
+tests/test_validate.py::test_noneof PASSED
+
+============================== 9 passed in 0.06s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### 💬 Copilot
+
+All 9 tests pass. Let me output the final patch:
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__validate-on-dump__api-contract__59999f3d_claude-opus-4.6_ohjnihlr/repo && git diff
+
+<details>
+<summary>26 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 0bfebae..23a861c 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -636,7 +636,7 @@ class Nested(Field):
+     def _test_collection(self, value: typing.Any) -> None:
+         many = self.schema.many or self.many
+         if many and not utils.is_collection(value):
+-            raise self.make_error("invalid")
++            raise self.make_error("type")
+ 
+     def _load(
+         self,
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index dff18f2..3463a47 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -580,8 +580,8 @@ class NoneOf(Validator):
+         try:
+             if value in self.iterable:
+                 raise ValidationError(self._format_error(value))
+-        except TypeError as error:
+-            raise ValidationError(self._format_error(value)) from error
++        except TypeError:
++            pass
+ 
+         return value
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 34s</sub>
+
+### 💬 Copilot
+
+**Two bugs fixed:**
+
+1. **`fields.py` — Nested field type error**: `_test_collection` was using the `"invalid"` error key ("Not a valid list.") instead of the `"type"` key ("Invalid type.") when a non-collection value was passed to a `many=True` nested field.
+
+2. **`validate.py` — NoneOf validator**: When `value in self.iterable` raised a `TypeError` (e.g., unhashable type checked against a string), it incorrectly raised a `ValidationError`. Since a TypeError means the value can't possibly be in the iterable, it should pass validation silently.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
